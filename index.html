@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="hi">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#101712">
+    <title>DeployDesk — Bot hosting panel</title>
+    <link rel="stylesheet" href="styles.css">
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar">
+        <a class="brand" href="#" aria-label="DeployDesk home">
+          <span class="brand-mark">D</span>
+          <span>deploydesk<span class="brand-dot">.</span></span>
+        </a>
+        <div class="workspace-label">WORKSPACE</div>
+        <button class="workspace-switch">
+          <span class="workspace-icon">M</span>
+          <span><strong>My workspace</strong><small>Personal plan</small></span>
+          <span class="chevron">⌄</span>
+        </button>
+        <nav class="navigation" aria-label="Main navigation">
+          <a class="nav-link active" href="#overview"><span>▦</span> Overview</a>
+          <a class="nav-link" href="#deploy"><span>⇧</span> New deployment</a>
+          <a class="nav-link" href="#settings"><span>⚙</span> Configuration</a>
+        </nav>
+        <div class="sidebar-bottom">
+          <div class="secure-note"><span class="secure-icon">◈</span><div><strong>Secure by design</strong><small>Secrets belong in provider settings</small></div></div>
+          <div class="profile"><span class="avatar">MM</span><span><strong>My account</strong><small>Free workspace</small></span><span class="chevron">···</span></div>
+        </div>
+      </aside>
+
+      <main class="main-content" id="overview">
+        <header class="topbar">
+          <div class="breadcrumbs">Workspace <span>/</span> <strong>Overview</strong></div>
+          <div class="topbar-actions"><span class="provider-pill"><span class="provider-dot"></span> Railway</span><button class="icon-button" aria-label="Notifications">♧<i></i></button><span class="avatar small">MM</span></div>
+        </header>
+
+        <section class="page-heading">
+          <div><div class="eyebrow"><span class="live-dot"></span> DEPLOYMENT WORKSPACE</div><h1>Namaste, Marco <span class="wave">✦</span></h1><p>Apne bot project ko check karein aur Railway par deploy ke liye taiyar karein.</p></div>
+          <a class="button button-primary" href="#deploy"><span>＋</span> New deployment</a>
+        </section>
+
+        <section class="stats-grid" aria-label="Workspace status">
+          <article class="stat-card"><div class="stat-top"><span>Active deployments</span><span class="stat-icon green">↗</span></div><div class="stat-value">—</div><div class="stat-foot"><span class="muted">Abhi koi live deployment nahi</span></div></article>
+          <article class="stat-card"><div class="stat-top"><span>Build status</span><span class="stat-icon blue">⌁</span></div><div class="stat-value status-text"><span class="status-dot gray"></span> Not connected</div><div class="stat-foot"><span class="muted">Railway credentials configure nahi hain</span></div></article>
+          <article class="stat-card"><div class="stat-top"><span>Source checks</span><span class="stat-icon amber">✓</span></div><div class="stat-value">Ready</div><div class="stat-foot"><span class="muted">Local checks only — code execute nahi hota</span></div></article>
+        </section>
+
+        <section class="content-grid">
+          <article class="panel deploy-panel" id="deploy">
+            <div class="panel-heading"><div><div class="eyebrow">GET STARTED</div><h2>Project deploy karein</h2><p>Repository link ya project ZIP se shuru karein.</p></div><span class="step-badge">STEP 01 <span>OF 03</span></span></div>
+            <div class="source-tabs" role="tablist" aria-label="Source type">
+              <button class="source-tab selected" type="button" role="tab" aria-selected="true" data-source="repo"><span class="github-mark">◉</span> GitHub repository</button>
+              <button class="source-tab" type="button" role="tab" aria-selected="false" data-source="upload"><span>⇧</span> Upload ZIP</button>
+            </div>
+            <form id="source-form" novalidate>
+              <div class="source-pane" id="repo-pane">
+                <label for="repo-url">Repository URL</label>
+                <div class="input-wrap"><span class="input-icon">⌕</span><input id="repo-url" type="url" placeholder="https://github.com/username/project" autocomplete="url"><button class="input-action" type="button" id="paste-button">PASTE</button></div>
+                <div class="field-hint">URL format verify hoga. Is local panel mein GitHub se source fetch ya Railway deploy connection configured nahi hai.</div>
+              </div>
+              <div class="source-pane hidden" id="upload-pane">
+                <label for="project-zip">Project archive</label>
+                <label class="dropzone" for="project-zip" id="dropzone">
+                  <input id="project-zip" type="file" accept=".zip,application/zip">
+                  <span class="upload-icon">⇧</span><strong>ZIP file yahan drop karein</strong><span>ya <span class="browse">browse karein</span> · max 25 MB</span>
+                  <span class="file-name hidden" id="file-name"></span>
+                </label>
+                <div class="field-hint">ZIP local inspection server ko bheji jayegi; files sirf static checks ke liye read hongi, run nahi.</div>
+              </div>
+              <div class="error-message hidden" id="form-error" role="alert"></div>
+              <div class="notice"><span class="notice-icon">i</span><span>Sirf apne ya authorized project deploy karein. WhatsApp ke liye official Cloud API use karein; QR/session pairing is panel ka hissa nahi hai.</span></div>
+              <button class="button button-primary deploy-button" type="submit"><span>⌕</span> Source check karein <span class="button-arrow">→</span></button>
+            </form>
+            <section class="inspection-report hidden" id="inspection-report" aria-live="polite">
+              <div class="report-heading"><span id="report-status-icon"></span><strong id="report-title"></strong></div>
+              <p class="report-note" id="report-note"></p>
+              <div class="report-section hidden" id="report-checks-section"><strong>Checks</strong><ul id="report-checks"></ul></div>
+              <div class="report-section hidden" id="report-errors-section"><strong>Issues</strong><ul id="report-errors"></ul></div>
+              <div class="report-section hidden" id="report-warnings-section"><strong>Warnings</strong><ul id="report-warnings"></ul></div>
+              <div class="report-section hidden" id="report-files-section"><strong>Files (first 100)</strong><ul id="report-files"></ul></div>
+            </section>
+          </article>
+
+          <article class="panel checklist-panel">
+            <div class="panel-heading compact"><div><div class="eyebrow">BEFORE YOU DEPLOY</div><h2>Setup checklist</h2></div><span class="check-count">0/3</span></div>
+            <div class="checklist">
+              <div class="check-item"><span class="check-number">1</span><div><strong>Railway project banayein</strong><p>Apne account mein project aur service create karein.</p></div><span class="check-state">PENDING</span></div>
+              <div class="check-item"><span class="check-number">2</span><div><strong>Source connect karein</strong><p>GitHub repository ko Railway se link karein.</p></div><span class="check-state">PENDING</span></div>
+              <div class="check-item"><span class="check-number">3</span><div><strong>Secrets add karein</strong><p>Tokens ko Railway Variables mein set karein, code/ZIP mein nahi.</p></div><span class="check-state">PENDING</span></div>
+            </div>
+            <a class="button button-secondary railway-link" href="https://railway.com/new" target="_blank" rel="noopener noreferrer">Railway par project banayein <span>↗</span></a>
+            <p class="panel-footnote">Yeh link aapko Railway par le jayega. Is local panel ko Railway account access nahi hai.</p>
+          </article>
+        </section>
+
+        <section class="panel recent-panel">
+          <div class="recent-header"><div><div class="eyebrow">ACTIVITY</div><h2>Recent deployments</h2></div><button class="filter-button" type="button" disabled>All projects <span>⌄</span></button></div>
+          <div class="empty-state"><div class="empty-art"><span>⌁</span><i></i><b></b></div><strong>Abhi koi deployment nahi</strong><p>Source check ke baad agla step Railway par manually complete hoga.</p></div>
+        </section>
+
+        <footer class="footer"><span>DeployDesk <span class="footer-dot">·</span> Local preview</span><span class="footer-safe">● Secrets browser storage mein save nahi hote</span></footer>
+      </main>
+    </div>
+    <div class="toast hidden" id="toast" role="status" aria-live="polite"></div>
+    <script src="app.js"></script>
+  </body>
+</html>
